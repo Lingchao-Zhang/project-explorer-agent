@@ -1,0 +1,52 @@
+import { LineRange } from "./utilTypes";
+
+
+export const mergeRanges = (
+  ranges: LineRange[]
+): LineRange[] => {
+  // validate line ranges 
+  for(const lineRange of ranges){
+    if(!Number.isInteger(lineRange.startLine) || 
+    !Number.isInteger(lineRange.endLine) || 
+    lineRange.startLine < 1 || 
+    lineRange.endLine < lineRange.startLine
+    ){
+      throw new Error(`invalid line range: (${lineRange.startLine}, ${lineRange.endLine})`)
+    }
+  }
+  if (ranges.length === 0) {
+    return [];
+  }
+
+  // Sort ranges by their starting line.
+  const sorted = [...ranges].sort(
+    (a, b) => a.startLine - b.startLine
+  );
+
+  const merged: LineRange[] = [
+    { ...sorted[0] }
+  ];
+
+  for (let i = 1; i < sorted.length; i++) {
+    const current = sorted[i];
+    const previous = merged[merged.length - 1];
+    
+    // merge overlapping or adjacent ranges
+    if (current.startLine <= previous.endLine + 1) {
+      previous.endLine = Math.max(
+        previous.endLine,
+        current.endLine
+      );
+    } else {
+      // No overlap: add a new range.
+      merged.push({ ...current });
+    }
+  }
+
+  return merged;
+}
+
+
+export const createInspectedQueryKey = (query: string, relativePath?: string) => {
+  return `${query}::${relativePath ?? "."}`
+}
