@@ -1,3 +1,6 @@
+# investigation state json files
+src/storage/investigations
+
 # Logs
 logs
 *.log

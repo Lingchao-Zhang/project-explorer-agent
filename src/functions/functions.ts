@@ -379,21 +379,21 @@ export const updateInvestigationState = (investigationState: InvestigationStateT
             investigationState.investigationSummary = updateInfo.summary
             break
     }
-    console.log("[INVESTIGATION STATE]", {
-        inspectedFiles: Object.fromEntries(
-            [...investigationState.inspectedFiles.entries()].map(
-            ([path, data]) => [
-                path,
-                {
-                    inspectedRanges: data.inspectedRanges,
-                    fullFileRead: data.fullFileRead
-                }
-            ]
-            )
-        ),
-        inspectedQueries: [...investigationState.inspectedQueries],
-        findingsCount: investigationState.findings.length
-    });
+    // console.log("[INVESTIGATION STATE]", {
+    //     inspectedFiles: Object.fromEntries(
+    //         [...investigationState.inspectedFiles.entries()].map(
+    //         ([path, data]) => [
+    //             path,
+    //             {
+    //                 inspectedRanges: data.inspectedRanges,
+    //                 fullFileRead: data.fullFileRead
+    //             }
+    //         ]
+    //         )
+    //     ),
+    //     inspectedQueries: [...investigationState.inspectedQueries],
+    //     findingsCount: investigationState.findings.length
+    // });
 }
 
 export const recordFinding = (

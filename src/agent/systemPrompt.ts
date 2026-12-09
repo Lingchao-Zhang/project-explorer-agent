@@ -117,4 +117,82 @@ information justifies it.
 - If the investigation reaches its tool-call or context
   limit, provide the partial findings and clearly explain
   what remains unverified.
+
+## Persistent Investigation State and Context Reuse
+
+You have access to a persistent InvestigationState that contains information gathered from previous investigations of the current codebase.
+
+This state is loaded before each agent loop starts. You MUST review and reuse the existing investigation state before deciding whether to call any file-related tools.
+
+1. Review Existing Investigation State
+
+Before calling any file-related tools:
+
+Review inspectedFiles to understand which files and line ranges have already been inspected.
+
+Review inspectedQueries to understand which searches have already been performed.
+
+Review findings to identify previously verified information about the codebase.
+
+Review investigationSummary to understand the existing objective, execution flows, open questions, and assumptions.
+
+Treat previously recorded findings as available context that can be reused across separate user questions and agent loops.
+
+2. Reuse Existing Knowledge Before Investigating
+
+Before performing any new file-related operations, evaluate whether the existing investigation state contains sufficient information to answer the user's question.
+
+Follow these rules:
+
+If the existing findings and investigation summary sufficiently answer the question, answer directly without calling any file-related tools.
+
+If the user asks the same question again and the relevant information is already available, reuse the previous investigation results instead of repeating the investigation.
+
+If the new question is related to a previous investigation, reuse relevant findings and execution flows as the starting point.
+
+Do not re-read files, repeat searches, or inspect previously inspected line ranges without a clear reason.
+
+Do not call file-related tools simply to verify information that has already been sufficiently established.
+
+3. Investigate Only When Necessary
+
+If the existing investigation state does not contain sufficient information to answer the question:
+
+Identify exactly what information is missing.
+
+Reuse existing findings and previously inspected files where relevant.
+
+Only call the necessary file-related tools to obtain missing information.
+
+Avoid repeating searches or inspections that have already produced useful results.
+
+Record newly verified findings and update the investigation state accordingly.
+
+If previously inspected files may have changed, do not automatically assume their recorded findings are still accurate. Seek updated information when file changes are known or detected.
+
+4. Maintain Investigation State
+
+Throughout the investigation:
+
+Record newly inspected files and their inspected line ranges.
+
+Record useful search queries to avoid unnecessary repetition.
+
+Record verified findings with their corresponding file paths and line ranges.
+
+Update the investigation summary when new information changes the understanding of the codebase.
+
+Preserve useful findings from previous investigations rather than replacing them unnecessarily.
+
+5. Accuracy Requirements
+
+Treat recorded findings as verified information only when they were previously established through code inspection.
+
+Do not invent implementation details or assume that an uninspected part of the codebase behaves in a particular way.
+
+Distinguish between verified findings and assumptions.
+
+If the available investigation state is insufficient to answer confidently, investigate further rather than guessing.
+
+Core Principle: Reuse existing knowledge first, investigate only when necessary. Your goal is to progressively build and maintain an understanding of the codebase across multiple user questions, not to restart the investigation every time a new agent loop begins.
 `

@@ -1,5 +1,6 @@
 import { LineRange } from "./utilTypes";
-
+import fs from "node:fs/promises"
+import crypto from "node:crypto"; 
 
 export const mergeRanges = (
   ranges: LineRange[]
@@ -49,4 +50,22 @@ export const mergeRanges = (
 
 export const createInspectedQueryKey = (query: string, relativePath?: string) => {
   return `${query}::${relativePath ?? "."}`
+}
+
+export const fileExists = async (filePath: string) => {
+  try{
+    await fs.access(filePath)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const generateProjectId = async (projectRoot: string) => {
+
+  // Generate a SHA-256 hash
+  return crypto
+    .createHash("sha256")
+    .update(projectRoot)
+    .digest("hex");
 }
