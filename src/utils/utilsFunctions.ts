@@ -1,10 +1,23 @@
-import { LineRange } from "./utilTypes";
+import { LineRange, ToolError } from "./utilTypes";
 import fs from "node:fs/promises"
 import crypto from "node:crypto"; 
 
+export const createToolError = (
+    error: string,
+    message: string,
+    suggestion: string
+): ToolError => {
+    return {
+        success: false,
+        error,
+        message,
+        suggestion
+    };
+}
+
 export const mergeRanges = (
   ranges: LineRange[]
-): LineRange[] => {
+) => {
   // validate line ranges 
   for(const lineRange of ranges){
     if(!Number.isInteger(lineRange.startLine) || 
@@ -12,7 +25,11 @@ export const mergeRanges = (
     lineRange.startLine < 1 || 
     lineRange.endLine < lineRange.startLine
     ){
-      throw new Error(`invalid line range: (${lineRange.startLine}, ${lineRange.endLine})`)
+      return createToolError(
+        "INVALID_INSPECTED_RANGE",
+        `Invalid line range: (${lineRange.startLine}, ${lineRange.endLine}).`,
+        "Provide positive integer line numbers, ensuring the end line is greater than or equal to the start line."
+      )
     }
   }
   if (ranges.length === 0) {
@@ -69,3 +86,4 @@ export const generateProjectId = async (projectRoot: string) => {
     .update(projectRoot)
     .digest("hex");
 }
+

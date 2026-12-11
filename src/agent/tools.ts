@@ -235,7 +235,64 @@ export const tools: Tool[] = [
         "assumptions"
       ]
     }
-  }
+  },
+
+  {
+    name: "update_investigation_plan",
+    description: `
+      Create or update the current investigation plan.
+      Use this tool before beginning code exploration.
+      Update task statuses as the investigation progresses.
+    `,
+    input_schema: {
+      type: "object",
+      properties: {
+        objective: {
+          type: "string",
+          description: "The investigation plan's objective."
+        },
+        tasks: {
+          type: "array",
+          items: { 
+            type: "object",
+            properties: {
+              id: { type: "string" },
+              description: { type: "string" },
+              expectedEvidence: { type: "string" },
+              status: {
+                type: "string",
+                enum: [
+                  "pending",
+                  "in_progress",
+                  "completed",
+                  "blocked"
+                ]
+              }
+            },
+            required: [
+                "id",
+                "description",
+                "expectedEvidence",
+                "status"
+            ]
+          }
+        },
+        status: {
+          type: "string",
+          enum: [
+            "in_progress",
+            "completed"
+          ]
+        },
+        
+      },
+      required: [
+        "objective", 
+        "tasks", 
+        "status"
+      ]
+    }
+  },
 
   
 ];

@@ -28,6 +28,23 @@ export type investigationSummaryType = {
 
     assumptions: string[];
 }
+
+type investigationTaskStatus = "pending" | "in_progess" | "completed" | "blocked"
+export type investigationPlanStatus = "in_progress" | "completed"
+
+export type investigationTaskType = {
+    id: string;
+    description: string;
+    expectedEvidence: string;
+    status: investigationTaskStatus;
+}
+
+export type investigationPlanType = {
+    objective: string;
+    tasks: investigationTaskType[];
+    status: investigationPlanStatus;
+}
+
 /*
 define an type investigationStateType to record the details of inspected files & search queries,
 findings and intermediate summary
@@ -45,6 +62,9 @@ export type InvestigationStateType = {
     findings: findingType[]
     
     investigationSummary: investigationSummaryType;
+
+    // trivial or moderate questions don't need a investigation plan
+    investigationPlan: investigationPlanType | null
 }
 
 export type updateInfoType = {
@@ -63,5 +83,14 @@ export type updateInfoType = {
 } | {
     type: "summary",
     summary: investigationSummaryType
+} | {
+    type: "plan",
+    plan: investigationPlanType
 }
 
+export type ToolError = {
+    success: boolean;
+    error: string;
+    message: string;
+    suggestion: string;
+}

@@ -20,7 +20,11 @@ const client = new Anthropic(
 
 const userQuestions:string[] = [
     `
-    Which function is related to thread creation? Please reuse the loaded investigation state.
+    I want to understand how a user profile page displays a user's threads and comments. 
+    Please trace the execution flow from opening "/profile/[id]" to retrieving the user's data and displaying the appropriate content when switching between the different tabs.
+    While investigating, also check whether there are any dependencies or unexpected behaviours related to user onboarding, authentication, or missing user information that could affect how the profile page works. 
+    If you discover something relevant that is not covered by your original investigation plan, adjust the plan and investigate it as well.
+    Please reuse the existing investigation state and plan.
     `
 ]
 // retrieve project root path from command line.
@@ -104,10 +108,9 @@ const runAgent = async (
     
         for (const toolUse of toolUses){
             const toolInput: any = toolUse.input
-
             // executeTool will be executed one or more time when agent is calling a tool
             const toolResult = await executeTool(toolUse.name, toolUse.input)
-            if(toolUse.name === "read_file" && "relativePath" in toolResult){
+            if(toolResult && toolUse.name === "read_file" && "relativePath" in toolResult){
                 const currentInvestigatedRanges = investigationState.inspectedFiles.get(toolResult.relativePath) ? 
                 investigationState.inspectedFiles.get(toolResult.relativePath)?.inspectedRanges : 
                 []

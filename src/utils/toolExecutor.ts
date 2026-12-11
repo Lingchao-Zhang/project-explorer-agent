@@ -1,4 +1,5 @@
-import { fileToolsCreator, recordFinding, recordSummary } from "../functions/functions"
+import { fileToolsCreator, recordFinding, recordSummary, updateInvestigationPlan } from "../functions/functions"
+import { createToolError } from "./utilsFunctions"
 import { InvestigationStateType } from "./utilTypes"
 
 export const executeTools = (projectRoot: string, investigationState: InvestigationStateType) => {
@@ -20,8 +21,14 @@ export const executeTools = (projectRoot: string, investigationState: Investigat
                 return recordFinding(investigationState, toolInput.description, toolInput.relativePath, toolInput.startLine, toolInput.endLine)
             case "record_summary":
                 return recordSummary(investigationState, toolInput.objective, toolInput.executionFlow, toolInput.openQuestions, toolInput.assumptions)
+            case "update_investigation_plan":
+                return updateInvestigationPlan(investigationState, toolInput.objective, toolInput.tasks, toolInput.status)
             default:
-                throw new Error(`Unknown tool call: ${toolName}`)
+                return createToolError(
+                    "UNKNOWN_TOOL", 
+                    `Unknown tool call: ${toolName}`, 
+                    "Check the available tool definitions and call a tool using its exact registered name."
+                )
         }   
     }
 }

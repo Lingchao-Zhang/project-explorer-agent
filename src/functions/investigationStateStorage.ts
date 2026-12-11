@@ -9,7 +9,8 @@ export const initialiseInvestigationState = () => {
         inspectedFiles: new Map<string, {inspectedRanges: Array<{startLine: number, endLine: number}>, fullFileRead: boolean}>(),
         inspectedQueries: new Set<string>(),
         findings: [],
-        investigationSummary: { objective: "", executionFlow: [], openQuestions: [], assumptions: [] }
+        investigationSummary: { objective: "", executionFlow: [], openQuestions: [], assumptions: [] },
+        investigationPlan: null
     }
 }
 // save the investigationState as a JSON file
@@ -23,7 +24,8 @@ export const saveInvestigationState = async (
         inspectedFiles: Object.fromEntries(investigationState.inspectedFiles), 
         inspectedQueries: Array.from(investigationState.inspectedQueries),
         findings: investigationState.findings,
-        investigationSummary: investigationState.investigationSummary
+        investigationSummary: investigationState.investigationSummary,
+        investigationPlan: investigationState.investigationPlan
     }
 
     // check whether the current file path exists or not
@@ -51,7 +53,8 @@ export const loadInvestigationState = async ( filePath: string ): Promise<Invest
         inspectedFiles: new Map(Object.entries(deserialisedInvestigationState.inspectedFiles)), 
         inspectedQueries: new Set(deserialisedInvestigationState.inspectedQueries),
         findings: deserialisedInvestigationState.findings,
-        investigationSummary: deserialisedInvestigationState.investigationSummary    
+        investigationSummary: deserialisedInvestigationState.investigationSummary,   
+        investigationPlan: deserialisedInvestigationState.investigationPlan
     }
 }
 
